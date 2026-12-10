@@ -1,0 +1,4 @@
+# The test fixtures are compared byte for byte with what the csv module
+# writes, which is CRLF on every system. Store them exactly as they are, so
+# Linux and macOS checkouts get the same bytes as Windows.
+tests/data/*.csv -text
