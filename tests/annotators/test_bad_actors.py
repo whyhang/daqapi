@@ -100,7 +100,7 @@ def test_base_rate_changes_the_confidence_in_the_reason():
     assert [b.annotator_id for b in cautious] == [b.annotator_id for b in usual]
 
 
-def test_outlier_threshold_is_passed_through():
+def test_outlier_threshold_controls_the_leave_one_out_check():
     """A very low bar makes the leave-one-out check flag more annotators."""
     strict = find_bad_actors(load_csv(OUTLIERS_CSV), outlier_threshold=0.1)
     by_id = {b.annotator_id: b for b in strict}

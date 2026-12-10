@@ -612,7 +612,7 @@ def test_no_calibration_means_no_confidence():
     assert verdict.confidence is None
 
 
-def test_base_rate_is_passed_through_to_the_confidence():
+def test_base_rate_adjusts_the_confidence():
     params = replace(EVEN, calibration=CAL)
     verdict = combine_signals(
         _signals(agreement=0.2, variety=0.6), params, base_rate=0.05
